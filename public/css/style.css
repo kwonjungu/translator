@@ -1,0 +1,285 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  padding: 30px 0 20px;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+}
+
+.controls {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+.upload-area {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 20px;
+}
+
+.upload-area:hover, .upload-area.dragover {
+  border-color: #4361ee;
+  background: #f8f9ff;
+}
+
+.upload-area.has-file {
+  border-color: #2ecc71;
+  background: #f0fff4;
+}
+
+.upload-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.upload-area p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.upload-hint {
+  font-size: 12px;
+  color: #999;
+}
+
+.lang-selector {
+  margin-bottom: 20px;
+}
+
+.lang-selector label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.lang-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lang-btn {
+  padding: 8px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.lang-btn:hover {
+  border-color: #4361ee;
+}
+
+.lang-btn.active {
+  border-color: #4361ee;
+  background: #4361ee;
+  color: #fff;
+}
+
+.translate-btn {
+  width: 100%;
+  padding: 14px;
+  background: #4361ee;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.translate-btn:hover:not(:disabled) {
+  background: #3651d4;
+}
+
+.translate-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.progress-bar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.progress-fill {
+  height: 6px;
+  background: #4361ee;
+  border-radius: 3px;
+  transition: width 0.3s;
+  width: 0%;
+  margin-bottom: 8px;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: #666;
+}
+
+.viewer {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.viewer-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.toggle-btn {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.toggle-btn:hover {
+  background: #f5f5f5;
+}
+
+.pages-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.page-wrapper {
+  position: relative;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  background: #fff;
+}
+
+.page-wrapper canvas {
+  display: block;
+}
+
+.overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.overlay-layer.hidden {
+  display: none;
+}
+
+.text-block-overlay {
+  position: absolute;
+  overflow: hidden;
+  line-height: 1.2;
+  word-wrap: break-word;
+  word-break: break-word;
+  display: flex;
+  align-items: flex-start;
+  padding: 0px;
+  background: white;
+}
+
+.text-block-overlay.transparent-bg {
+  background: transparent;
+}
+
+/* Language-specific font stacks */
+.text-block-overlay[data-lang="zh"] {
+  font-family: 'Microsoft YaHei', 'SimHei', 'Noto Sans SC', sans-serif;
+}
+
+.text-block-overlay[data-lang="ja"] {
+  font-family: 'Meiryo', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+}
+
+.text-block-overlay[data-lang="km"] {
+  font-family: 'Noto Sans Khmer', 'Khmer OS', 'Khmer UI', sans-serif;
+}
+
+.text-block-overlay[data-lang="vi"] {
+  font-family: 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+}
+
+.text-block-overlay[data-lang="ru"] {
+  font-family: 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+}
+
+.text-block-overlay[data-lang="en"] {
+  font-family: 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+}
+
+@media (max-width: 768px) {
+  #app {
+    padding: 10px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .controls {
+    padding: 16px;
+  }
+
+  .upload-area {
+    padding: 24px;
+  }
+
+  .lang-buttons {
+    gap: 6px;
+  }
+
+  .lang-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}

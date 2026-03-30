@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF 안내장 번역기</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>PDF 안내장 번역기</h1>
+      <p class="subtitle">PDF를 업로드하면 원본 양식 그대로 번역합니다</p>
+    </header>
+
+    <div class="controls">
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="fileInput" accept=".pdf" hidden>
+        <div class="upload-icon">&#128196;</div>
+        <p>PDF 파일을 드래그하거나 클릭하여 업로드</p>
+        <span class="upload-hint">최대 50MB</span>
+      </div>
+
+      <div class="lang-selector">
+        <label>번역 언어:</label>
+        <div class="lang-buttons" id="langButtons">
+          <button class="lang-btn active" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="vi">Tiếng Việt</button>
+          <button class="lang-btn" data-lang="km">ភាសាខ្មែរ</button>
+          <button class="lang-btn" data-lang="ja">日本語</button>
+          <button class="lang-btn" data-lang="ru">Русский</button>
+        </div>
+      </div>
+
+      <button class="translate-btn" id="translateBtn" disabled>번역 시작</button>
+    </div>
+
+    <div class="progress-bar" id="progressBar" style="display:none;">
+      <div class="progress-fill" id="progressFill"></div>
+      <span class="progress-text" id="progressText">준비 중...</span>
+    </div>
+
+    <div class="viewer" id="viewer" style="display:none;">
+      <div class="viewer-controls">
+        <button id="toggleOverlay" class="toggle-btn">번역 표시/숨기기</button>
+        <button id="downloadBtn" class="toggle-btn">이미지로 저장</button>
+      </div>
+      <div id="pagesContainer" class="pages-container"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
